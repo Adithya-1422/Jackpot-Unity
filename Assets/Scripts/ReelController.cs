@@ -8,7 +8,7 @@ public class ReelController : MonoBehaviour
     [SerializeField] private float symbolSpacing = 125f;
 
     private Image[] visibleSymbols;
-
+[SerializeField] private AudioManager audioManager;
     public bool IsSpinning { get; private set; }
 
     private void Awake()
@@ -138,6 +138,9 @@ for (int i = 0; i < visibleSymbols.Length; i++)
 }
 
 IsSpinning = false;;
+// Play a sound when this reel stops.
+if (audioManager != null)
+    audioManager.PlayReelStop();
     }
 
     private void UpdateReel(Sprite[] sequence, float position)

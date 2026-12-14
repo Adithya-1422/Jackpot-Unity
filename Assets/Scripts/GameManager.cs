@@ -15,10 +15,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Button spinButton;
     [SerializeField] private TMP_Text balanceText;
     [SerializeField] private TMP_Text resultText;
+    [SerializeField] private WinCelebration winCelebration;
 
     [Header("Lever References")]
     [SerializeField] private Button leverButton;
     [SerializeField] private LeverController leverController;
+    [SerializeField] private AudioManager audioManager;
 
     [Header("Game Settings")]
     [SerializeField] private int startingCredits = 1000;
@@ -54,6 +56,9 @@ public class GameManager : MonoBehaviour
     {
         isSpinning = true;
         SetControls(false);
+        // Play sound when the spin begins.
+if (audioManager != null)
+    audioManager.PlaySpin();
 
         // Animate the lever regardless of which button is used.
         if (leverController != null)
@@ -100,12 +105,22 @@ public class GameManager : MonoBehaviour
         if (payout > 0)
         {
             credits += payout;
+            // Play winning sound.
+if (audioManager != null)
+    audioManager.PlayWin();
 
             resultText.text = results[0] == 0
                 ? "JACKPOT! +" + payout + " Credits"
                 : "YOU WIN! +" + payout + " Credits";
 
-            resultText.color = Color.green;
+            resultText.color = new Color(1f, 0.84f, 0f);
+
+// Play the winning text animation.
+if (winCelebration != null)
+{
+    yield return StartCoroutine(
+        winCelebration.Celebrate());
+}
         }
         else
         {
