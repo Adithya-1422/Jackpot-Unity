@@ -1,0 +1,35 @@
+# Unity generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Crash recovery files
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+sysinfo.txt
+*.dmp
+
+# IDE generated files
+.vscode/
+.vs/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.suo
+*.tmp
+*.pidb
+*.booproj
+*.unityproj
+
+# Operating system files
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# Keep WebGL builds for assignment submission
