@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
 
     [Header("UI References")]
     [SerializeField] private Button spinButton;
+    [SerializeField] private Button resetButton;
     [SerializeField] private TMP_Text balanceText;
     [SerializeField] private TMP_Text resultText;
     [SerializeField] private WinCelebration winCelebration;
@@ -37,6 +38,7 @@ public class GameManager : MonoBehaviour
         resultText.text = "Match 3 symbols to win!";
 
         spinButton.onClick.AddListener(Spin);
+        resetButton.onClick.AddListener(ResetGame);
 
         if (leverButton != null)
             leverButton.onClick.AddListener(Spin);
@@ -55,6 +57,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator SpinRoutine()
     {
         isSpinning = true;
+        resetButton.interactable = false;
         SetControls(false);
         // Play sound when the spin begins.
 if (audioManager != null)
@@ -131,6 +134,7 @@ if (winCelebration != null)
         UpdateBalance();
 
         isSpinning = false;
+        resetButton.interactable = true;
         SetControls(credits >= spinCost);
 
         if (credits < spinCost)
@@ -161,6 +165,22 @@ if (winCelebration != null)
             default: return 0;
         }
     }
+    public void ResetGame()
+{
+    // Prevent resetting during an active spin.
+    if (isSpinning)
+        return;
+
+    credits = startingCredits;
+
+    UpdateBalance();
+
+    resultText.text = "Game Reset! Ready to Spin.";
+    resultText.color = Color.white;
+
+    SetControls(credits >= spinCost);
+    resetButton.interactable = true;
+}
 
     private void UpdateBalance()
     {
@@ -178,6 +198,8 @@ if (winCelebration != null)
 
     private void OnDestroy()
     {
+        if (resetButton != null)
+    resetButton.onClick.RemoveListener(ResetGame);
         if (spinButton != null)
             spinButton.onClick.RemoveListener(Spin);
 
